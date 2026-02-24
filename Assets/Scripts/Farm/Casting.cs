@@ -1,0 +1,59 @@
+using UnityEngine;
+
+public class Casting : MonoBehaviour
+{
+    [SerializeField] private int percentage;
+
+    [SerializeField] private GameObject fishPrefab;
+
+    private PlayerItems player;
+    private bool detectingPlayer;
+    private PlayerAnim playerAnim;
+
+    void Start()
+    {
+        player = FindFirstObjectByType<PlayerItems>();
+        playerAnim = player.GetComponent<PlayerAnim>();
+    }
+
+    void Update()
+    {
+        if (detectingPlayer && Input.GetKeyDown(KeyCode.E))
+        {
+           playerAnim.OnCastingStarted();
+        }
+    }
+
+    public void OnCasting()
+    {
+        int randomValue = Random.Range(1,100);
+
+        if (randomValue <= percentage)
+        {
+            Instantiate(fishPrefab, player.transform.position + new Vector3(Random.Range(-3, -1f), 0f, 0f), Quaternion.identity);
+        }
+        
+        else
+        {
+
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            detectingPlayer = true;
+        }
+
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            detectingPlayer = false;
+        }
+
+    }
+}
